@@ -17,8 +17,7 @@ public final class Main {
 
     public static void main(String[] args) {
         if (args.length > 2) {
-            System.err.println("Uso: Main [entrada.tsv | --memoria] [salida.txt]");
-            System.exit(1);
+            System.err.println("Uso: Main [entrada.tsv | --memoria | --recurso] [salida.txt]");            System.exit(1);
             return;
         }
 
@@ -48,6 +47,13 @@ public final class Main {
     private static InputStream openSource(String source) throws IOException {
         if (source.equals("--memoria")) {
             return new ByteArrayInputStream(DEMO.getBytes(StandardCharsets.UTF_8));
+        }
+        if (source.equals("--recurso")) {
+            InputStream input = Main.class.getResourceAsStream("/catalogo.tsv");
+            if (input == null) {
+                throw new NoSuchFileException("catalogo.tsv");
+            }
+            return input;
         }
         return Files.newInputStream(Path.of(source));
     }

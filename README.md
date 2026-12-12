@@ -31,6 +31,12 @@ En IntelliJ, ejecuta `Main` con estos valores en **Program arguments**:
 | `--memoria resumen.txt` | Guarda el resultado en `resumen.txt`. |
 | `datos/no-existe.tsv` | Muestra «Ruta inexistente» y termina con código 1. |
 
+## Repeticiones
+
+- Día 1. Lectura desde archivo o memoria, con salida a consola o a archivo.
+- Día 2. Añadí `--recurso` para leer `catalogo.tsv` desde los recursos del
+  proyecto. Comprobé los recuentos con el catálogo nuevo y con el archivo original.
+
 ## Vídeo explicativo
 
 [Ver la defensa de la Kata 2]( https://youtu.be/rBXoZwQK3AI?si=hn0-6MfLEoDCSTXJ )
