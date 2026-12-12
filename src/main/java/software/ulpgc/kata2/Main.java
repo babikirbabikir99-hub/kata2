@@ -1,6 +1,7 @@
 package software.ulpgc.kata2;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -17,7 +18,9 @@ public final class Main {
 
     public static void main(String[] args) {
         if (args.length > 2) {
-            System.err.println("Uso: Main [entrada.tsv | --memoria | --recurso] [salida.txt]");            System.exit(1);
+            System.err.println(
+                    "Uso: Main [entrada.tsv | --memoria | --recurso] [salida.txt | --salida-memoria]");
+            System.exit(1);
             return;
         }
 
@@ -30,6 +33,11 @@ public final class Main {
 
             if (args.length < 2) {
                 writer.write(summary, System.out);
+            } else if (args[1].equals("--salida-memoria")) {
+                var output = new ByteArrayOutputStream();
+                writer.write(summary, output);
+                System.out.println("Resumen capturado en memoria:");
+                System.out.print(output.toString(StandardCharsets.UTF_8));
             } else {
                 try (var output = Files.newOutputStream(Path.of(args[1]))) {
                     writer.write(summary, output);

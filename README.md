@@ -30,13 +30,15 @@ En IntelliJ, ejecuta `Main` con estos valores en **Program arguments**:
 | `--memoria` | Muestra los mismos recuentos en consola. |
 | `--memoria resumen.txt` | Guarda el resultado en `resumen.txt`. |
 | `datos/no-existe.tsv` | Muestra «Ruta inexistente» y termina con código 1. |
-
+| `--recurso` | Lee `catalogo.tsv` y muestra Aventura 2 y Ciencia 1. |
+| `--recurso --salida-memoria` | Captura esos recuentos en memoria y los muestra en consola. |
 ## Repeticiones
 
 - Día 1. Lectura desde archivo o memoria, con salida a consola o a archivo.
 - Día 2. Añadí `--recurso` para leer `catalogo.tsv` desde los recursos del
   proyecto. Comprobé los recuentos con el catálogo nuevo y con el archivo original.
-
+- Día 3. Añadí `--salida-memoria` para capturar el resumen en un
+  `ByteArrayOutputStream`. Comprobé los recuentos en memoria y en un archivo de texto.
 ## Vídeo explicativo
 
 [Ver la defensa de la Kata 2]( https://youtu.be/rBXoZwQK3AI?si=hn0-6MfLEoDCSTXJ )
